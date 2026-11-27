@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b9e3e9">
+<title>韩国东南海岸 · 城市漫游</title>
+<style>
+:root{--ink:#28566a;--muted:#668f96;--sea:#579da8;--paper:#edf7f4}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body{background:#e8f1ef;display:flex;justify-content:center}
+button{font:inherit}
+.phone{width:min(100vw,390px);height:100dvh;min-height:620px;max-height:844px;position:relative;overflow:hidden;background:var(--paper);box-shadow:0 12px 38px #345f6330}
+.page{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}
+.home{background:linear-gradient(180deg,#a9dce9 0%,#e3f3ef 57%,#c4e6e0 100%);padding:48px 20px 22px}
+.sun{position:absolute;right:35px;top:72px;width:95px;height:95px;background:#fff0c9;border-radius:50%;box-shadow:0 0 40px #fff8cf}
+.cloud{position:absolute;color:#fff;font-size:42px;opacity:.8}
+.content{position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#578d9b;font-weight:800}
+.headline{font-size:36px;font-weight:850;line-height:1.3;letter-spacing:-1px;color:#24536a;margin-top:16px}
+.sub{font-size:12px;letter-spacing:2px;color:#598c95;margin-top:9px}
+.choose{font-size:10px;letter-spacing:2px;color:#64969a;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-top:14px}
+.city{border:0;background:#ffffffdc;border-radius:19px;padding:10px 3px 11px;display:flex;align-items:center;flex-direction:column;gap:7px;color:var(--ink);box-shadow:0 4px 13px #4a7e8015;cursor:pointer;min-width:0}
+.city:active{transform:scale(.97)}
+.circle{width:clamp(58px,19vw,76px);height:clamp(58px,19vw,76px);border-radius:50%;border:3px solid white;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 3px 10px #28566a20}
+.city b{font-size:15px;letter-spacing:1px}
+.city small{font-size:9px;color:#83a8a8;letter-spacing:1px}
+.foot{text-align:center;font-size:9px;letter-spacing:1.5px;color:#5d9295;margin-top:22px}
+.waves{position:absolute;bottom:-65px;left:-20%;width:140%;height:180px;background:#83c8cc80;border-radius:50% 50% 0 0}
+.waves:after{content:"";position:absolute;top:22px;left:10%;width:100%;height:180px;border-radius:50%;background:#ffffff35}
+.detail{display:none;background:var(--paper)}
+.hero{height:365px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse at 75% 25%,#fff2c9 0 8%,transparent 8.5%),
+ linear-gradient(180deg,transparent 58%,#ffffff22 59%,transparent 61%),
+ linear-gradient(0deg,#edf7f4 0%,transparent 37%)}
+.hero:after{content:"";position:absolute;inset:53% 0 0;background:linear-gradient(transparent,#edf7f4)}
+.back{position:absolute;z-index:5;top:20px;left:18px;width:42px;height:42px;border:0;border-radius:50%;background:#ffffffdf;color:var(--ink);font-size:26px;cursor:pointer;box-shadow:0 2px 8px #355d631c}
+.landmark{font-size:125px;position:relative;z-index:1;filter:drop-shadow(0 12px 12px #335c6240);transform:translateY(-10px)}
+.hero-title{position:absolute;bottom:28px;left:23px;z-index:3;color:var(--ink)}
+.hero-title small{font-size:10px;letter-spacing:3px;font-weight:800}
+.hero-title h2{font-size:39px;font-weight:850;margin:7px 0 0}
+.body{padding:0 19px 28px;margin-top:-2px;position:relative;z-index:4}
+.player{background:white;border-radius:19px;padding:17px;box-shadow:0 5px 18px #497c7517}
+.playerrow{display:flex;align-items:center;gap:12px}
+.disc{width:49px;height:49px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle,#f6e8c5 0 12%,#508b91 14% 21%,#254e61 23%);display:grid;place-items:center;color:white}
+.track{flex:1;min-width:0}
+.track b{font-size:13px;display:block}
+.track small{font-size:9px;color:#8ba7a6}
+.play{border:0;width:42px;height:42px;border-radius:50%;background:var(--sea);color:white;font-size:16px;cursor:pointer}
+.bar{height:4px;background:#e8f0ec;border-radius:9px;margin-top:14px;overflow:hidden}
+.bar span{height:100%;width:0;display:block;background:var(--sea);transition:width .2s}
+.state{font-size:9px;color:#91aaa9;margin-top:7px;letter-spacing:1px}
+.intro{padding:25px 3px}
+.intro small{font-size:10px;letter-spacing:3px;color:#76a5a1;font-weight:800}
+.intro h3{font-size:21px;color:var(--ink);margin:9px 0 12px}
+.intro p{font-size:13px;line-height:2;color:#58777b;margin:0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.tags span{font-size:10px;padding:7px 11px;background:#dcefeb;color:#51888a;border-radius:20px}
+.bottom{text-align:center;font-size:9px;letter-spacing:2px;color:#91aaa9;padding:12px}
+@media(max-width:420px){.phone{width:100vw;max-height:none;height:100dvh;min-height:580px;box-shadow:none}}
+@media(max-height:700px){.home{padding-top:28px}.headline{font-size:31px;margin-top:10px}.choose{margin-top:18px}.grid{gap:9px;margin-top:10px}.city{padding:7px 3px}.foot{margin-top:14px}.circle{width:58px;height:58px;font-size:30px}}
+</style>
+</head>
+<body>
+<main class="phone" aria-label="韩国东南海岸城市漫游">
+<section class="page home" id="home">
+  <div class="sun"></div><div class="cloud" style="top:155px;left:9px">☁</div><div class="cloud" style="top:245px;right:5px;font-size:30px">☁</div><div class="waves"></div>
+  <div class="content">
+    <div class="eyebrow">KOREA · EASTERN COAST</div>
+    <div class="headline">바다 따라<br>떠나는 여행</div>
+    <div class="sub">沿着海岸线，遇见韩国的美好</div>
+    <div class="choose">CHOOSE YOUR DESTINATION　↓</div>
+    <div class="grid">
+      <button class="city" data-city="busan"><span class="circle" style="background:linear-gradient(#a7dce9,#dff3e8)">🌉</span><b>釜山</b><small>BUSAN</small></button>
+      <button class="city" data-city="gyeongju"><span class="circle" style="background:linear-gradient(#d2e5ce,#f4e7c7)">🏯</span><b>庆州</b><small>GYEONGJU</small></button>
+      <button class="city" data-city="ulsan"><span class="circle" style="background:linear-gradient(#b9e4e5,#d6ead2)">🐳</span><b>蔚山</b><small>ULSAN</small></button>
+      <button class="city" data-city="geoje"><span class="circle" style="background:linear-gradient(#b5dce9,#e4f1e7)">⛵</span><b>巨济</b><small>GEOJE</small></button>
+      <button class="city" data-city="tongyeong"><span class="circle" style="background:linear-gradient(#c0e6e8,#f2e9d2)">🏝️</span><b>统营</b><small>TONGYEONG</small></button>
+      <button class="city" data-city="pohang"><span class="circle" style="background:linear-gradient(#b6dce9,#f4e6c6)">🌅</span><b>浦项</b><small>POHANG</small></button>
+    </div>
+    <div class="foot">SIX CITIES · ONE BEAUTIFUL JOURNEY</div>
+  </div>
+</section>
+<section class="page detail" id="detail">
+  <div class="hero" id="hero">
+    <button class="back" id="back" aria-label="返回首页">‹</button>
+    <div class="landmark" id="art">🌉</div>
+    <div class="hero-title"><small id="en">BUSAN · KOREA</small><h2 id="name">釜山</h2></div>
+  </div>
+  <div class="body">
+    <div class="player">
+      <div class="playerrow"><div class="disc">♫</div><div class="track"><b id="track">海风与蓝色时光</b><small>ORIGINAL CITY MELODY</small></div><button class="play" id="play" aria-label="播放音乐">▶</button></div>
+      <div class="bar"><span id="progress"></span></div><div class="state" id="state">READY TO PLAY</div>
+    </div>
+    <div class="intro"><small>DISCOVER THE CITY</small><h3 id="heading"></h3><p id="desc"></p><div class="tags" id="tags"></div></div>
+    <div class="bottom">A LITTLE JOURNEY THROUGH KOREA</div>
+  </div>
+</section>
+</main>
+<script>
+const cities={
+ busan:{name:"釜山",en:"BUSAN · KOREA",art:"🌉",track:"海风与蓝色时光",heading:"遇见浪漫的海滨城市",desc:"釜山是一座被海洋拥抱的城市。走过海云台的细软沙滩，乘坐海岸列车欣赏湛蓝海景，再到甘川文化村感受色彩斑斓的街巷。这里有热闹的港口、温柔的海风，也有让人舍不得离开的日落。",tags:["海云台","广安里","甘川文化村","海岸列车"],colors:["#a3dbe9","#e1f3e9","#92c8c7"],notes:[261.63,329.63,392,440,392,329.63]},
+ gyeongju:{name:"庆州",en:"GYEONGJU · KOREA",art:"🏯",track:"古城里的温柔时光",heading:"在千年古都邂逅历史",desc:"庆州曾是新罗王朝的古都。漫步大陵苑的古墓群，欣赏佛国寺的古朴建筑，在东宫与月池感受夜色中的静谧。传统韩屋与四季风景交织，仿佛走进一幅古老的画卷。",tags:["大陵苑","佛国寺","东宫与月池","瞻星台"],colors:["#c6d9bd","#eee6c9","#9dbb98"],notes:[293.66,349.23,440,392,349.23,293.66]},
+ ulsan:{name:"蔚山",en:"ULSAN · KOREA",art:"🐳",track:"鲸鱼与海岸的故事",heading:"走进自然与海洋的怀抱",desc:"蔚山拥有迷人的海岸风光与丰富的自然景观。大王岩公园的奇岩与海浪相映成趣，艮绝岬可以迎接东海岸的第一缕阳光。这里也是充满鲸鱼文化记忆的城市。",tags:["大王岩公园","艮绝岬","鲸鱼文化村","竹林"],colors:["#9bd5dc","#dcebdc","#91b9a5"],notes:[220,293.66,329.63,392,329.63,293.66]},
+ geoje:{name:"巨济",en:"GEOJE · KOREA",art:"⛵",track:"岛屿之间的微风",heading:"收藏一整个蓝色海洋",desc:"巨济是一座被碧蓝海水环绕的海岛城市。乘船探访外岛植物园，感受海金刚的奇岩景观。清澈的海水、宁静的港湾和舒缓的岛屿节奏，让旅程多了一份悠闲。",tags:["外岛植物园","海金刚","风之丘","海岸风光"],colors:["#a5d9e8","#dff1ed","#8bbeb4"],notes:[261.63,311.13,369.99,415.3,369.99,311.13]},
+ tongyeong:{name:"统营",en:"TONGYEONG · KOREA",art:"🏝️",track:"岛屿上的午后",heading:"遇见南海岸的诗意",desc:"统营散落着大大小小的海岛，是一座充满艺术气息的港湾城市。登上弥勒山俯瞰海岛群，乘坐缆车感受开阔的海景，也可以在东崖壁画村寻找色彩与故事。",tags:["弥勒山","统营缆车","东崖壁画村","港口风光"],colors:["#a9dce4","#e5efe5","#9bc7b9"],notes:[246.94,293.66,369.99,392,369.99,293.66]},
+ pohang:{name:"浦项",en:"POHANG · KOREA",art:"🌅",track:"日出时分的海岸",heading:"追逐东海岸的第一缕阳光",desc:"浦项以辽阔的东海岸与迷人的日出景色闻名。迎日台广场的日出装置成为城市的代表风景，虎尾岬可以欣赏海天交汇的壮阔画面。在海风中感受这座港口城市的活力。",tags:["虎尾岬","迎日台","Space Walk","九龙江"],colors:["#a7d8e8","#f7e6ca","#8fb9ba"],notes:[293.66,369.99,440,493.88,440,369.99]}
+};
+const $=id=>document.getElementById(id);
+let current=null,audio=null,interval=null,playing=false,step=0;
+function stop(){playing=false;clearInterval(interval);interval=null;if(audio){audio.close();audio=null}$("play").textContent="▶";$("state").textContent="PAUSED";}
+function showCity(id){
+ current=id;const c=cities[id];$("home").style.display="none";$("detail").style.display="block";$("detail").scrollTop=0;
+ $("hero").style.background=`linear-gradient(180deg,${c.colors[0]},${c.colors[1]} 65%,${c.colors[2]})`;
+ $("art").textContent=c.art;$("name").textContent=c.name;$("en").textContent=c.en;$("track").textContent=c.track;$("heading").textContent=c.heading;$("desc").textContent=c.desc;
+ $("tags").replaceChildren(...c.tags.map(t=>{const s=document.createElement("span");s.textContent=t;return s}));
+ $("progress").style.width="0%";$("state").textContent="READY TO PLAY";$("play").textContent="▶";
+}
+function playMusic(){
+ if(playing){stop();return}
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){$("state").textContent="此浏览器暂不支持音频播放";return}
+ const notes=cities[current].notes;audio=new AC();playing=true;step=0;$("play").textContent="Ⅱ";$("state").textContent="NOW PLAYING · CITY MELODY";
+ function note(){if(!playing||!audio)return;const osc=audio.createOscillator(),gain=audio.createGain();osc.type="sine";osc.frequency.value=notes[step%notes.length];gain.gain.setValueAtTime(.0001,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audio.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.8);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.85);step++;$("progress").style.width=(step%24/24*100)+"%"}
+ note();interval=setInterval(note,850);
+}
+document.querySelectorAll("[data-city]").forEach(b=>b.addEventListener("click",()=>showCity(b.dataset.city)));
+$("back").addEventListener("click",()=>{stop();$("detail").style.display="none";$("home").style.display="block";current=null});
+$("play").addEventListener("click",playMusic);
+</script>
+</body>
+</html>
